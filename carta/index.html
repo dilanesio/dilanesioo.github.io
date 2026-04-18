@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Jessica 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+@keyframes gradient {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+.container {
+    text-align: center;
+}
+
+/* BOTONES */
+button {
+    padding: 15px 35px;
+    margin: 15px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.4);
+}
+
+/* CARTA */
+#carta {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.carta-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 25px;
+    max-width: 700px;
+    box-shadow: 0 0 40px rgba(255, 20, 147, 0.5);
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    opacity: 0;
+    animation: aparecer 2s forwards;
+}
+
+p:nth-child(2) { animation-delay: 1s; }
+p:nth-child(3) { animation-delay: 2s; }
+
+@keyframes aparecer {
+    to { opacity: 1; }
+}
+
+.firma {
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 1.4em;
+}
+
+/* CORAZONES */
+.heart {
+    position: absolute;
+    color: #ff4d88;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="inicio">
+    <h2>¿Eres Jessica el amor de mi vida? 💖</h2>
+    <button onclick="mostrarCarta()">Sí</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div id="carta">
+    <div class="carta-box">
+        <h1>Jessica 💕</h1>
+
+        <p>Desde que llegaste a mi vida, todo cambió...</p>
+        <p>Eres mi calma, mi alegría y mi lugar favorito 💖</p>
+        <p>Y quiero seguir contigo... poquito a poquito, pero bonito ✨</p>
+
+        <div class="firma">Con todo mi amor, Dilan ❤️</div>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function mostrarCarta() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("carta").style.display = "flex";
+    document.getElementById("music").play();
+
+    // corazones
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+
+// botón que huye
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
